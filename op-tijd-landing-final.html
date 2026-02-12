@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Op Tijd. — Rustig vertrekken, op jouw tempo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --accent: #f1c40f;
+            --accent-dark: #d4ac0d;
+            --warning: #e67e22;
+            --danger: #e74c3c;
+            --success: #2ecc71;
+            --bg: #fffef0;
+            --text: #4a4a4a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            font-size: 17px;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* Typography */
+        h1, h2, h3 {
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            margin-bottom: 0.5em;
+            color: var(--accent-dark);
+        }
+
+        h2 {
+            font-size: clamp(1.75rem, 4vw, 2.5rem);
+            margin-bottom: 0.6em;
+            color: var(--text);
+        }
+
+        h3 {
+            font-size: clamp(1.3rem, 3vw, 1.8rem);
+            margin-bottom: 0.4em;
+        }
+
+        p {
+            max-width: 65ch;
+            margin-bottom: 1.2em;
+            color: #666;
+            font-size: 1.05rem;
+        }
+
+        /* Layout */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .container-wide {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: clamp(3rem, 10vw, 8rem) 0;
+            opacity: 0;
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+
+        section:nth-child(1) { animation-delay: 0s; }
+        section:nth-child(2) { animation-delay: 0.1s; }
+        section:nth-child(3) { animation-delay: 0.2s; }
+        section:nth-child(4) { animation-delay: 0.3s; }
+        section:nth-child(5) { animation-delay: 0.4s; }
+        section:nth-child(6) { animation-delay: 0.5s; }
+        section:nth-child(7) { animation-delay: 0.6s; }
+        section:nth-child(8) { animation-delay: 0.7s; }
+        section:nth-child(9) { animation-delay: 0.8s; }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            padding-top: 60px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 10%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(241, 196, 15, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .logo-container {
+            margin-bottom: 2rem;
+        }
+
+        .app-logo {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .hero h1 {
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .hero .subtitle {
+            font-size: clamp(1.1rem, 2.2vw, 1.35rem);
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto 3rem;
+            line-height: 1.7;
+        }
+
+        .hero .features-quick {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 2rem auto 3rem;
+            max-width: 650px;
+        }
+
+        .feature-tag {
+            background: white;
+            padding: 0.7rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            color: var(--text);
+            border: 2px solid #f9f3d1;
+            font-weight: 600;
+        }
+
+        /* CTA Button - App Style */
+        .cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.7rem;
+            padding: 18px 40px;
+            background: var(--accent);
+            color: var(--text);
+            text-decoration: none;
+            border-radius: 15px;
+            font-weight: bold;
+            font-size: 1.15rem;
+            transition: all 0.2s;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 0 var(--accent-dark);
+        }
+
+        .cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 var(--accent-dark);
+        }
+
+        .cta:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 0 var(--accent-dark);
+        }
+
+        .cta-note {
+            display: block;
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+            color: #888;
+            font-style: italic;
+        }
+
+        /* Problem Section - App Card Style */
+        .problem {
+            background: white;
+            padding: clamp(4rem, 10vw, 8rem) 0;
+        }
+
+        .problem-content {
+            background: #fffdf5;
+            border: 1px solid #f9f3d1;
+            border-radius: 25px;
+            padding: clamp(2rem, 5vw, 3.5rem);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .problem h2 {
+            margin-bottom: 1.5rem;
+        }
+
+        .problem ul {
+            list-style: none;
+            margin: 2rem 0;
+            padding: 0;
+        }
+
+        .problem li {
+            padding: 1rem 0;
+            padding-left: 2.5rem;
+            position: relative;
+            color: #666;
+            font-size: 1.05rem;
+            border-bottom: 1px solid #f9f3d1;
+        }
+
+        .problem li:last-child {
+            border-bottom: none;
+        }
+
+        .problem li::before {
+            content: '•';
+            position: absolute;
+            left: 0.8rem;
+            color: var(--accent);
+            font-size: 1.8rem;
+            line-height: 1;
+        }
+
+        .problem .closing {
+            margin-top: 2rem;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--text);
+            text-align: center;
+        }
+
+        /* Animated Demo Section */
+        .demo-section {
+            background: linear-gradient(135deg, #f8f8f6 0%, #fffef0 100%);
+            text-align: center;
+        }
+
+        .demo-phone {
+            max-width: 320px;
+            margin: 3rem auto;
+            position: relative;
+        }
+
+        .phone-shell {
+            background: #1a1a1a;
+            border-radius: 40px;
+            padding: 14px;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+            position: relative;
+        }
+
+        .phone-shell::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 25px;
+            background: #1a1a1a;
+            border-radius: 0 0 20px 20px;
+            z-index: 2;
+        }
+
+        .phone-display {
+            background: var(--bg);
+            border-radius: 28px;
+            overflow: hidden;
+            aspect-ratio: 9 / 19.5;
+            position: relative;
+        }
+
+        /* Animated app demo */
+        .app-demo {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            animation: appFlow 12s ease-in-out infinite;
+        }
+
+        @keyframes appFlow {
+            0%, 100% { transform: translateY(0); }
+            25% { transform: translateY(-10%); }
+            50% { transform: translateY(-20%); }
+            75% { transform: translateY(-10%); }
+        }
+
+        /* Solution with Phone Mockup */
+        .solution {
+            background: var(--bg);
+        }
+
+        .solution-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .phone-mockup {
+            max-width: 320px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .phone-frame {
+            background: #1a1a1a;
+            border-radius: 35px;
+            padding: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .phone-screen {
+            background: var(--bg);
+            border-radius: 25px;
+            overflow: hidden;
+            aspect-ratio: 9 / 19.5;
+        }
+
+        /* Features List - App Task Style */
+        .features-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .feature-item {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            border-bottom: 1px solid #f9f3d1;
+            transition: all 0.2s;
+            border-left: 8px solid var(--accent);
+        }
+
+        .feature-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .feature-item h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+            font-weight: 600;
+        }
+
+        .feature-item p {
+            margin: 0;
+            font-size: 0.95rem;
+            color: #888;
+        }
+
+        /* Screenshots Gallery */
+        .screenshots-gallery {
+            background: white;
+        }
+
+        .screenshots-scroll {
+            display: flex;
+            gap: 2rem;
+            overflow-x: auto;
+            padding: 2rem 0;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+
+        .screenshots-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        .screenshot-item {
+            flex: 0 0 280px;
+            scroll-snap-align: center;
+        }
+
+        .screenshot-frame {
+            background: #1a1a1a;
+            border-radius: 30px;
+            padding: 10px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .screenshot-frame:hover {
+            transform: scale(1.05);
+        }
+
+        .screenshot-display {
+            background: var(--bg);
+            border-radius: 22px;
+            overflow: hidden;
+            aspect-ratio: 9 / 19.5;
+        }
+
+        .screenshot-caption {
+            text-align: center;
+            margin-top: 1rem;
+            font-size: 0.95rem;
+            color: #666;
+            font-weight: 500;
+        }
+
+        /* Customization Section */
+        .customization {
+            background: white;
+        }
+
+        .customization-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .toggles-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .toggle-item {
+            background: #fffdf5;
+            border: 1px solid #f9f3d1;
+            padding: 1.2rem 1.5rem;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.2s;
+        }
+
+        .toggle-item:hover {
+            transform: translateX(3px);
+            border-color: var(--accent);
+        }
+
+        .toggle-dot {
+            width: 50px;
+            height: 26px;
+            background: var(--success);
+            border-radius: 34px;
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .toggle-dot::after {
+            content: '';
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            background: white;
+            border-radius: 50%;
+            top: 4px;
+            right: 4px;
+            transition: 0.3s;
+        }
+
+        .toggle-note {
+            margin-top: 2rem;
+            font-size: 1.05rem;
+            color: #888;
+            text-align: center;
+        }
+
+        /* Story Section */
+        .story {
+            background: #fffdf5;
+            border-top: 1px solid #f9f3d1;
+            border-bottom: 1px solid #f9f3d1;
+        }
+
+        .story-content {
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.15rem;
+            line-height: 1.9;
+        }
+
+        .story-content h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .story-content p {
+            max-width: 100%;
+            color: var(--text);
+            margin-bottom: 1.5rem;
+        }
+
+        .story-highlight {
+            background: linear-gradient(180deg, transparent 60%, rgba(241, 196, 15, 0.3) 60%);
+            padding: 0 0.2rem;
+            font-weight: 600;
+        }
+
+        .story-quote {
+            background: white;
+            border-left: 5px solid var(--accent);
+            padding: 1.5rem 2rem;
+            margin: 2.5rem 0;
+            font-style: italic;
+            color: #666;
+            border-radius: 0 15px 15px 0;
+        }
+
+        .signature {
+            margin-top: 3rem;
+            font-size: 1rem;
+            color: #888;
+            text-align: center;
+            font-style: italic;
+        }
+
+        /* Pricing - App Card Style */
+        .pricing {
+            background: white;
+            text-align: center;
+        }
+
+        .price-card {
+            background: #fffdf5;
+            border: 3px solid var(--accent);
+            border-radius: 25px;
+            padding: 3rem 2.5rem;
+            max-width: 500px;
+            margin: 2rem auto;
+            box-shadow: 0 8px 30px rgba(241, 196, 15, 0.2);
+        }
+
+        .price {
+            font-size: 4.5rem;
+            font-weight: bold;
+            color: var(--accent-dark);
+            margin-bottom: 0.5rem;
+            line-height: 1;
+        }
+
+        .price-detail {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 2rem;
+        }
+
+        .price-features {
+            list-style: none;
+            text-align: left;
+            margin: 0;
+            padding: 0;
+        }
+
+        .price-features li {
+            padding: 0.8rem 0;
+            padding-left: 2rem;
+            position: relative;
+            color: var(--text);
+            border-bottom: 1px solid #f9f3d1;
+        }
+
+        .price-features li:last-child {
+            border-bottom: none;
+        }
+
+        .price-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--success);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Waitlist */
+        .waitlist {
+            background: var(--bg);
+            text-align: center;
+        }
+
+        .waitlist h2 {
+            margin-bottom: 1rem;
+        }
+
+        .waitlist p {
+            margin: 0 auto 2.5rem;
+            max-width: 500px;
+        }
+
+        .waitlist-note {
+            margin-top: 2rem;
+            font-size: 0.95rem;
+            color: #888;
+        }
+
+        /* Footer */
+        footer {
+            background: white;
+            padding: 3rem 0;
+            text-align: center;
+            border-top: 1px solid #f9f3d1;
+        }
+
+        footer p {
+            margin: 0 auto;
+            color: #888;
+            font-size: 0.95rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .solution-grid,
+            .customization-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .phone-mockup {
+                order: -1;
+            }
+
+            .features-quick {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .screenshots-scroll {
+                padding-left: 20px;
+            }
+
+            .screenshot-item:first-child {
+                margin-left: calc(50vw - 140px);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                min-height: 80vh;
+                padding-top: 40px;
+            }
+
+            .app-logo {
+                width: 100px;
+                height: 100px;
+            }
+
+            .story-content {
+                font-size: 1.05rem;
+            }
+
+            .price {
+                font-size: 3.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container">
+            <div class="logo-container">
+                <img src="OpTijd_logo.png" alt="Op Tijd. Logo" class="app-logo" onerror="this.style.display='none'">
+            </div>
+            <h1>Rustig vertrekken.<br>Op jouw tempo.</h1>
+            <p class="subtitle">
+                Op Tijd. is een ADHD-vriendelijke routine-app die je helpt om zonder stress op tijd te vertrekken.
+            </p>
+            <div class="features-quick">
+                <span class="feature-tag">✓ Vrij schakelen tussen taken</span>
+                <span class="feature-tag">✓ Automatisch herberekende tijd</span>
+                <span class="feature-tag">✓ Geen schuldgevoel</span>
+            </div>
+            <a href="#waitlist" class="cta">
+                👉 Zet me op de wachtlijst
+            </a>
+            <span class="cta-note">Krijg een melding wanneer Op Tijd. beschikbaar is</span>
+            <p style="margin-top: 1rem; font-size: 0.9rem; color: #888;">Eénmalig €3 • Geen abonnement</p>
+        </div>
+    </section>
+
+    <!-- Problem -->
+    <section class="problem">
+        <div class="container">
+            <div class="problem-content">
+                <h2>Ochtenden zijn geen chaos omdat je lui bent.</h2>
+                <p>Met ADHD is het moeilijker om:</p>
+                <ul>
+                    <li>tijd in te schatten</li>
+                    <li>te kiezen wat eerst moet</li>
+                    <li>rustig te blijven als de klok tikt</li>
+                </ul>
+                <p>Veel apps maken dat erger. Vaste schema's. Straf bij uitlopen. Betaalmuur bij aanpassingen.</p>
+                <p class="closing">Dat werkt niet.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Animated Demo -->
+    <section class="demo-section">
+        <div class="container">
+            <h2>Zo werkt het</h2>
+            <p style="margin: 0 auto 1rem; text-align: center;">Start je routine, wissel van taak wanneer je wilt, en blijf rustig.</p>
+            
+            <div class="demo-phone">
+                <div class="phone-shell">
+                    <div class="phone-display">
+                        <svg class="app-demo" viewBox="0 0 300 650" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Background -->
+                            <rect width="300" height="650" fill="#fffef0"/>
+                            
+                            <!-- Status bar -->
+                            <text x="15" y="25" font-family="Segoe UI" font-size="11" fill="#888">9:41</text>
+                            <text x="285" y="25" font-family="Segoe UI" font-size="11" text-anchor="end" fill="#888">100%</text>
+                            
+                            <!-- Header -->
+                            <rect y="40" width="300" height="140" fill="white"/>
+                            <text x="30" y="65" font-family="Segoe UI" font-size="11" fill="#888">zo 8 feb 2026</text>
+                            <text x="20" y="85" font-family="Segoe UI" font-size="13" font-weight="bold">☰</text>
+                            <text x="150" y="88" font-family="Segoe UI" font-size="16" font-weight="bold" text-anchor="middle" fill="#d4ac0d">Ochtend Routine</text>
+                            <text x="280" y="85" font-family="Segoe UI" font-size="13">⚙️</text>
+                            
+                            <!-- Timer box -->
+                            <rect x="20" y="100" width="260" height="70" rx="15" fill="#fffdf5" stroke="#f9f3d1"/>
+                            <text x="150" y="120" font-family="Segoe UI" font-size="12" font-weight="bold" text-anchor="middle" fill="#888">Douchen</text>
+                            <text x="150" y="148" font-family="Segoe UI" font-size="32" font-weight="bold" text-anchor="middle" fill="#4a4a4a">
+                                <animate attributeName="opacity" values="1;0.7;1" dur="2s" repeatCount="indefinite"/>
+                                12:30
+                            </text>
+                            <rect x="30" y="160" width="240" height="8" rx="4" fill="#eee"/>
+                            <rect x="30" y="160" width="120" height="8" rx="4" fill="#f1c40f">
+                                <animate attributeName="width" values="120;180;120" dur="8s" repeatCount="indefinite"/>
+                            </rect>
+                            
+                            <!-- START button -->
+                            <rect x="20" y="190" width="125" height="45" rx="12" fill="#2ecc71"/>
+                            <text x="82" y="218" font-family="Segoe UI" font-size="14" font-weight="bold" text-anchor="middle" fill="white">START</text>
+                            
+                            <!-- +/- buttons -->
+                            <rect x="155" y="190" width="60" height="45" rx="12" fill="#eee"/>
+                            <text x="185" y="218" font-family="Segoe UI" font-size="12" text-anchor="middle" fill="#4a4a4a">+ 1 Min</text>
+                            
+                            <rect x="220" y="190" width="60" height="45" rx="12" fill="#eee"/>
+                            <text x="250" y="218" font-family="Segoe UI" font-size="12" text-anchor="middle" fill="#4a4a4a">- 1 Min</text>
+                            
+                            <!-- Task list -->
+                            <!-- Active task -->
+                            <rect x="0" y="255" width="300" height="60" fill="#fef9e7"/>
+                            <rect x="0" y="255" width="10" height="60" fill="#f1c40f"/>
+                            <circle cx="30" cy="280" r="5" fill="#f1c40f">
+                                <animate attributeName="r" values="5;7;5" dur="1.5s" repeatCount="indefinite"/>
+                            </circle>
+                            <text x="45" y="278" font-family="Segoe UI" font-size="14" font-weight="bold" fill="#4a4a4a">Douchen</text>
+                            <text x="45" y="295" font-family="Segoe UI" font-size="12" fill="#888">15 min</text>
+                            
+                            <!-- Other tasks -->
+                            <rect y="315" width="300" height="1" fill="#f9f3d1"/>
+                            <circle cx="30" cy="345" r="5" fill="#ddd"/>
+                            <text x="45" y="343" font-family="Segoe UI" font-size="14" fill="#4a4a4a">Ontbijt maken</text>
+                            <text x="45" y="360" font-family="Segoe UI" font-size="12" fill="#888">10 min</text>
+                            
+                            <rect y="375" width="300" height="1" fill="#f9f3d1"/>
+                            <circle cx="30" cy="405" r="5" fill="#ddd"/>
+                            <text x="45" y="403" font-family="Segoe UI" font-size="14" fill="#4a4a4a">Aankleden</text>
+                            <text x="45" y="420" font-family="Segoe UI" font-size="12" fill="#888">8 min</text>
+                            
+                            <rect y="435" width="300" height="1" fill="#f9f3d1"/>
+                            <circle cx="30" cy="465" r="5" fill="#ddd"/>
+                            <text x="45" y="463" font-family="Segoe UI" font-size="14" fill="#4a4a4a">Tas pakken</text>
+                            <text x="45" y="480" font-family="Segoe UI" font-size="12" fill="#888">5 min</text>
+                            
+                            <!-- Footer progress -->
+                            <rect y="580" width="300" height="70" fill="white"/>
+                            <rect x="15" y="590" width="270" height="20" rx="10" fill="#eee"/>
+                            <rect x="15" y="590" width="135" height="20" rx="10" fill="#f1c40f">
+                                <animate attributeName="width" values="135;200;135" dur="10s" repeatCount="indefinite"/>
+                            </rect>
+                            <text x="150" y="604" font-family="Segoe UI" font-size="11" font-weight="bold" text-anchor="middle" fill="#4a4a4a">50%</text>
+                            <text x="30" y="625" font-family="Segoe UI" font-size="11" fill="#666">Nog nodig: <tspan font-weight="bold" fill="#d4ac0d">24:00</tspan></text>
+                            <text x="270" y="625" font-family="Segoe UI" font-size="11" text-anchor="end" fill="#666">Klaar om: <tspan font-weight="bold" fill="#d4ac0d">9:15</tspan></text>
+                            
+                            <!-- Floating check button with pulse -->
+                            <g transform="translate(230, 510)">
+                                <circle cx="25" cy="25" r="27" fill="#f1c40f" opacity="0.3">
+                                    <animate attributeName="r" values="27;33;27" dur="2s" repeatCount="indefinite"/>
+                                    <animate attributeName="opacity" values="0.3;0;0.3" dur="2s" repeatCount="indefinite"/>
+                                </circle>
+                                <circle cx="25" cy="25" r="25" fill="#f1c40f" filter="url(#shadow)"/>
+                                <defs>
+                                    <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%">
+                                        <feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.3"/>
+                                    </filter>
+                                </defs>
+                                <path d="M 15 22 L 22 29 L 38 13" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"/>
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution -->
+    <section class="solution">
+        <div class="container-wide">
+            <div class="solution-grid">
+                <div>
+                    <h2>Flexibele structuur,<br>zonder druk</h2>
+                    <p>Op Tijd. helpt je focussen zonder je vast te zetten.</p>
+                    
+                    <div class="features-list">
+                        <div class="feature-item">
+                            <h3>Zie al je taken in één overzicht</h3>
+                            <p>Alles op één plek, rustig gerangschikt.</p>
+                        </div>
+                        <div class="feature-item">
+                            <h3>Kies zelf waar je aan werkt</h3>
+                            <p>Geen volgorde die je moet volgen.</p>
+                        </div>
+                        <div class="feature-item">
+                            <h3>Wissel van taak wanneer dat beter voelt</h3>
+                            <p>Flexibiliteit die bij jou past.</p>
+                        </div>
+                        <div class="feature-item">
+                            <h3>De tijd wordt automatisch herberekend</h3>
+                            <p>Altijd weten waar je staat.</p>
+                        </div>
+                    </div>
+
+                    <p style="margin-top: 2rem;">Zie je dat je te weinig tijd hebt? Dan pas je aan. Zonder stress.</p>
+                </div>
+                
+                <div class="phone-mockup">
+                    <div class="phone-frame">
+                        <div class="phone-screen">
+                            <svg viewBox="0 0 300 650" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="300" height="650" fill="#fffef0"/>
+                                <text x="15" y="25" font-family="Segoe UI" font-size="11" fill="#888">9:41</text>
+                                <rect y="40" width="300" height="140" fill="white"/>
+                                <text x="30" y="65" font-family="Segoe UI" font-size="11" fill="#888">zo 8 feb 2026</text>
+                                <text x="20" y="85" font-family="Segoe UI" font-size="13" font-weight="bold">☰</text>
+                                <text x="150" y="88" font-family="Segoe UI" font-size="16" font-weight="bold" text-anchor="middle" fill="#d4ac0d">Ochtend Routine</text>
+                                <text x="280" y="85" font-family="Segoe UI" font-size="13">⚙️</text>
+                                <rect x="20" y="100" width="260" height="70" rx="15" fill="#fffdf5" stroke="#f9f3d1"/>
+                                <text x="150" y="120" font-family="Segoe UI" font-size="12" font-weight="bold" text-anchor="middle" fill="#888">Aankleden</text>
+                                <text x="150" y="148" font-family="Segoe UI" font-size="32" font-weight="bold" text-anchor="middle" fill="#4a4a4a">05:30</text>
+                                <rect x="30" y="160" width="240" height="8" rx="4" fill="#eee"/>
+                                <rect x="30" y="160" width="180" height="8" rx="4" fill="#f1c40f"/>
+                                
+                                <rect x="0" y="190" width="300" height="60" fill="#fef9e7"/>
+                                <rect x="0" y="190" width="10" height="60" fill="#f1c40f"/>
+                                <circle cx="30" cy="215" r="5" fill="#f1c40f"/>
+                                <text x="45" y="213" font-family="Segoe UI" font-size="14" font-weight="bold" fill="#4a4a4a">Aankleden</text>
+                                <text x="45" y="230" font-family="Segoe UI" font-size="12" fill="#888">8 min</text>
+                                
+                                <rect y="250" width="300" height="1" fill="#f9f3d1"/>
+                                <circle cx="30" cy="275" r="5" fill="#ddd"/>
+                                <text x="45" y="273" font-family="Segoe UI" font-size="14" fill="#4a4a4a">Make-up</text>
+                                <text x="45" y="290" font-family="Segoe UI" font-size="12" fill="#888">7 min</text>
+                                
+                                <rect y="300" width="300" height="1" fill="#f9f3d1"/>
+                                <circle cx="30" cy="325" r="5" fill="#ddd"/>
+                                <text x="45" y="323" font-family="Segoe UI" font-size="14" fill="#4a4a4a">Tas pakken</text>
+                                <text x="45" y="340" font-family="Segoe UI" font-size="12" fill="#888">5 min</text>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Screenshots Gallery -->
+    <section class="screenshots-gallery">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 1rem;">Alles wat je nodig hebt</h2>
+            <p style="text-align: center; margin: 0 auto 3rem; max-width: 600px;">
+                Van meerdere routines tot gedetailleerde statistieken. Swipe om meer te zien →
+            </p>
+        </div>
+        
+        <div class="screenshots-scroll">
+            <!-- Screenshot 1: Main view -->
+            <div class="screenshot-item">
+                <div class="screenshot-frame">
+                    <div class="screenshot-display">
+                        <svg viewBox="0 0 300 650" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="300" height="650" fill="#fffef0"/>
+                            <text x="15" y="25" font-family="Segoe UI" font-size="11" fill="#888">9:41</text>
+                            <rect y="40" width="300" height="140" fill="white"/>
+                            <text x="150" y="88" font-family="Segoe UI" font-size="16" font-weight="bold" text-anchor="middle" fill="#d4ac0d">Ochtend Routine</text>
+                            <rect x="20" y="100" width="260" height="70" rx="15" fill="#fffdf5" stroke="#f9f3d1"/>
+                            <text x="150" y="148" font-family="Segoe UI" font-size="32" font-weight="bold" text-anchor="middle" fill="#4a4a4a">38:00</text>
+                            <rect x="0" y="190" width="300" height="60" fill="#fef9e7"/>
+                            <rect x="0" y="190" width="10" height="60" fill="#f1c40f"/>
+                            <text x="45" y="213" font-family="Segoe UI" font-size="14" font-weight="bold" fill="#4a4a4a">Douchen</text>
+                            <rect y="250" width="300" height="1" fill="#f9f3d1"/>
+                            <text x="45" y="273" font-family="Segoe UI" font-size="14" fill="#4a4a4a">Ontbijten</text>
+                            <rect y="300" width="300" height="1" fill="#f9f3d1"/>
+                            <text x="45" y="323" font-family="Segoe UI" font-size="14" fill="#4a4a4a">Tanden poetsen</text>
+                            <rect y="580" width="300" height="70" fill="white"/>
+                            <rect x="15" y="590" width="270" height="20" rx="10" fill="#eee"/>
+                            <rect x="15" y="590" width="67" height="20" rx="10" fill="#f1c40f"/>
+                        </svg>
+                    </div>
+                </div>
+                <p class="screenshot-caption">Overzicht van je routine</p>
+            </div>
+
+            <!-- Screenshot 2: Settings -->
+            <div class="screenshot-item">
+                <div class="screenshot-frame">
+                    <div class="screenshot-display">
+                        <svg viewBox="0 0 300 650" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="300" height="650" fill="#fffef0"/>
+                            <rect y="40" width="300" height="60" fill="white"/>
+                            <text x="150" y="78" font-family="Segoe UI" font-size="18" font-weight="bold" text-anchor="middle" fill="#4a4a4a">Instellingen</text>
+                            <rect x="20" y="120" width="260" height="280" rx="15" fill="#f9f9f9"/>
+                            <text x="35" y="150" font-family="Segoe UI" font-size="13" fill="#4a4a4a">Checklistmodus</text>
+                            <rect x="220" y="137" width="40" height="20" rx="10" fill="#ccc"/>
+                            <circle cx="233" cy="147" r="7" fill="white"/>
+                            <rect x="20" y="165" width="260" height="1" fill="#eee"/>
+                            <text x="35" y="190" font-family="Segoe UI" font-size="13" fill="#4a4a4a">Alarm bij einde</text>
+                            <rect x="220" y="177" width="40" height="20" rx="10" fill="#2ecc71"/>
+                            <circle cx="247" cy="187" r="7" fill="white"/>
+                            <rect x="20" y="205" width="260" height="1" fill="#eee"/>
+                            <text x="35" y="230" font-family="Segoe UI" font-size="13" fill="#4a4a4a">Confetti</text>
+                            <rect x="220" y="217" width="40" height="20" rx="10" fill="#2ecc71"/>
+                            <rect x="20" y="245" width="260" height="1" fill="#eee"/>
+                            <text x="35" y="270" font-family="Segoe UI" font-size="13" fill="#4a4a4a">Geluid</text>
+                            <rect x="220" y="257" width="40" height="20" rx="10" fill="#2ecc71"/>
+                            <rect x="20" y="285" width="260" height="1" fill="#eee"/>
+                            <text x="35" y="310" font-family="Segoe UI" font-size="13" fill="#4a4a4a">Quotes</text>
+                            <rect x="220" y="297" width="40" height="20" rx="10" fill="#2ecc71"/>
+                        </svg>
+                    </div>
+                </div>
+                <p class="screenshot-caption">Personaliseer naar jouw behoefte</p>
+            </div>
+
+            <!-- Screenshot 3: Routines menu -->
+            <div class="screenshot-item">
+                <div class="screenshot-frame">
+                    <div class="screenshot-display">
+                        <svg viewBox="0 0 300 650" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="300" height="650" fill="white"/>
+                            <text x="150" y="60" font-family="Segoe UI" font-size="24" font-weight="bold" text-anchor="middle" fill="#4a4a4a">Beheer</text>
+                            
+                            <rect x="20" y="100" width="260" height="70" rx="12" fill="#fdfdfd" stroke="#eee"/>
+                            <rect x="20" y="100" width="8" height="70" rx="4" fill="#f1c40f"/>
+                            <text x="40" y="125" font-family="Segoe UI" font-size="15" font-weight="bold" fill="#4a4a4a">Ochtend Routine</text>
+                            <text x="40" y="145" font-family="Segoe UI" font-size="12" fill="#888">10 taken • 45 min</text>
+                            <rect x="40" y="155" width="220" height="6" rx="3" fill="#eee"/>
+                            <rect x="40" y="155" width="110" height="6" rx="3" fill="#f1c40f"/>
+                            
+                            <rect x="20" y="185" width="260" height="70" rx="12" fill="#fdfdfd" stroke="#eee"/>
+                            <rect x="20" y="185" width="8" height="70" rx="4" fill="#3498db"/>
+                            <text x="40" y="210" font-family="Segoe UI" font-size="15" font-weight="bold" fill="#4a4a4a">Avond Routine</text>
+                            <text x="40" y="230" font-family="Segoe UI" font-size="12" fill="#888">5 taken • 20 min</text>
+                            <rect x="40" y="240" width="220" height="6" rx="3" fill="#eee"/>
+                            
+                            <rect x="20" y="270" width="260" height="70" rx="12" fill="#fdfdfd" stroke="#eee"/>
+                            <rect x="20" y="270" width="8" height="70" rx="4" fill="#2ecc71"/>
+                            <text x="40" y="295" font-family="Segoe UI" font-size="15" font-weight="bold" fill="#4a4a4a">Sport</text>
+                            <text x="40" y="315" font-family="Segoe UI" font-size="12" fill="#888">7 taken • 30 min</text>
+                            <rect x="40" y="325" width="220" height="6" rx="3" fill="#eee"/>
+                            <rect x="40" y="325" width="165" height="6" rx="3" fill="#2ecc71"/>
+                            
+                            <rect x="20" y="370" width="260" height="50" rx="12" fill="#2ecc71"/>
+                            <text x="150" y="401" font-family="Segoe UI" font-size="15" font-weight="bold" text-anchor="middle" fill="white">+ Nieuwe Routine</text>
+                        </svg>
+                    </div>
+                </div>
+                <p class="screenshot-caption">Meerdere routines beheren</p>
+            </div>
+
+            <!-- Screenshot 4: Stats -->
+            <div class="screenshot-item">
+                <div class="screenshot-frame">
+                    <div class="screenshot-display">
+                        <svg viewBox="0 0 300 650" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="300" height="650" fill="#fffef0"/>
+                            <rect y="40" width="300" height="60" fill="white"/>
+                            <text x="150" y="78" font-family="Segoe UI" font-size="18" font-weight="bold" text-anchor="middle" fill="#4a4a4a">Statistieken 📊</text>
+                            
+                            <g transform="translate(30, 130)">
+                                <rect width="110" height="90" rx="15" fill="#fffdf5" stroke="#f9f3d1"/>
+                                <text x="55" y="35" font-family="Segoe UI" font-size="11" text-anchor="middle" fill="#888">Voltooid</text>
+                                <text x="55" y="60" font-family="Segoe UI" font-size="28" font-weight="bold" text-anchor="middle" fill="#d4ac0d">127</text>
+                                <text x="55" y="78" font-family="Segoe UI" font-size="10" text-anchor="middle" fill="#888">routines</text>
+                            </g>
+                            
+                            <g transform="translate(160, 130)">
+                                <rect width="110" height="90" rx="15" fill="#fffdf5" stroke="#f9f3d1"/>
+                                <text x="55" y="35" font-family="Segoe UI" font-size="11" text-anchor="middle" fill="#888">Gemiddeld</text>
+                                <text x="55" y="60" font-family="Segoe UI" font-size="28" font-weight="bold" text-anchor="middle" fill="#d4ac0d">42</text>
+                                <text x="55" y="78" font-family="Segoe UI" font-size="10" text-anchor="middle" fill="#888">min/dag</text>
+                            </g>
+                            
+                            <rect x="20" y="250" width="260" height="120" rx="15" fill="white" stroke="#f9f3d1"/>
+                            <text x="30" y="275" font-family="Segoe UI" font-size="13" font-weight="bold" fill="#4a4a4a">Deze week</text>
+                            <rect x="30" y="290" width="200" height="8" rx="4" fill="#eee"/>
+                            <rect x="30" y="290" width="180" height="8" rx="4" fill="#f1c40f"/>
+                            <text x="240" y="297" font-family="Segoe UI" font-size="11" text-anchor="end" fill="#888">90%</text>
+                            
+                            <text x="30" y="320" font-family="Segoe UI" font-size="11" fill="#888">Ma</text>
+                            <rect x="55" y="310" width="8" height="40" rx="4" fill="#f1c40f"/>
+                            <text x="80" y="320" font-family="Segoe UI" font-size="11" fill="#888">Di</text>
+                            <rect x="105" y="315" width="8" height="35" rx="4" fill="#f1c40f"/>
+                            <text x="130" y="320" font-family="Segoe UI" font-size="11" fill="#888">Wo</text>
+                            <rect x="155" y="305" width="8" height="45" rx="4" fill="#f1c40f"/>
+                            <text x="180" y="320" font-family="Segoe UI" font-size="11" fill="#888">Do</text>
+                            <rect x="205" y="310" width="8" height="40" rx="4" fill="#f1c40f"/>
+                        </svg>
+                    </div>
+                </div>
+                <p class="screenshot-caption">Volg je voortgang</p>
+            </div>
+
+            <!-- Screenshot 5: Task completed -->
+            <div class="screenshot-item">
+                <div class="screenshot-frame">
+                    <div class="screenshot-display">
+                        <svg viewBox="0 0 300 650" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="300" height="650" fill="#fffef0"/>
+                            
+                            <!-- Success screen -->
+                            <rect width="300" height="650" fill="linear-gradient(135deg, #fff 0%, #fffdf5 100%)"/>
+                            <text x="150" y="200" font-family="Segoe UI" font-size="48" text-anchor="middle">🎉</text>
+                            <text x="150" y="260" font-family="Segoe UI" font-size="32" font-weight="bold" text-anchor="middle" fill="#d4ac0d">Gefeliciteerd!</text>
+                            <text x="150" y="300" font-family="Segoe UI" font-size="16" text-anchor="middle" fill="#888" style="font-style: italic;">"Lekker bezig!"</text>
+                            
+                            <text x="150" y="350" font-family="Segoe UI" font-size="80" text-anchor="middle">🏆</text>
+                            
+                            <text x="150" y="430" font-family="Segoe UI" font-size="13" text-anchor="middle" fill="#888">Je hebt je ochtend routine voltooid</text>
+                            <text x="150" y="450" font-family="Segoe UI" font-size="13" text-anchor="middle" fill="#888">in 42 minuten</text>
+                            
+                            <rect x="40" y="490" width="220" height="50" rx="15" fill="#2ecc71"/>
+                            <text x="150" y="521" font-family="Segoe UI" font-size="16" font-weight="bold" text-anchor="middle" fill="white">Klaar!</text>
+                        </svg>
+                    </div>
+                </div>
+                <p class="screenshot-caption">Vier je succes</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Customization -->
+    <section class="customization">
+        <div class="container-wide">
+            <h2 style="text-align: center; margin-bottom: 1rem;">Aanpasbaar aan jou</h2>
+            <p style="text-align: center; margin: 0 auto 3rem; max-width: 600px;">
+                Niet iedereen heeft hetzelfde nodig. Daarom kan je alles aan of uit zetten.
+            </p>
+            
+            <div class="customization-grid">
+                <div class="toggles-list">
+                    <div class="toggle-item">
+                        <span>Geluid als je te lang aan een taak blijft hangen</span>
+                        <div class="toggle-dot"></div>
+                    </div>
+                    <div class="toggle-item">
+                        <span>Confetti of beloning bij afronden</span>
+                        <div class="toggle-dot"></div>
+                    </div>
+                    <div class="toggle-item">
+                        <span>Motiverende quotes</span>
+                        <div class="toggle-dot"></div>
+                    </div>
+                    <div class="toggle-item">
+                        <span>Checklistmodus (zonder tijdsdruk)</span>
+                        <div class="toggle-dot"></div>
+                    </div>
+                </div>
+                
+                <div class="phone-mockup">
+                    <div class="phone-frame">
+                        <div class="phone-screen">
+                            <svg viewBox="0 0 300 650" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="300" height="650" fill="#fffef0"/>
+                                <rect y="40" width="300" height="60" fill="white"/>
+                                <text x="150" y="78" font-family="Segoe UI" font-size="18" font-weight="bold" text-anchor="middle" fill="#4a4a4a">Instellingen & Taken</text>
+                                <rect x="20" y="120" width="260" height="240" rx="15" fill="#f9f9f9"/>
+                                <text x="35" y="150" font-family="Segoe UI" font-size="13" fill="#4a4a4a">Checklistmodus (verberg tijd)</text>
+                                <rect x="220" y="137" width="40" height="20" rx="10" fill="#ccc"/>
+                                <circle cx="233" cy="147" r="7" fill="white"/>
+                                <rect x="20" y="165" width="260" height="1" fill="#eee"/>
+                                <text x="35" y="190" font-family="Segoe UI" font-size="13" fill="#4a4a4a">Alarm als tijd op is</text>
+                                <rect x="220" y="177" width="40" height="20" rx="10" fill="#2ecc71"/>
+                                <circle cx="247" cy="187" r="7" fill="white"/>
+                                <rect x="20" y="205" width="260" height="1" fill="#eee"/>
+                                <text x="35" y="230" font-family="Segoe UI" font-size="13" fill="#4a4a4a">Confetti bij afvinken</text>
+                                <rect x="220" y="217" width="40" height="20" rx="10" fill="#2ecc71"/>
+                                <circle cx="247" cy="227" r="7" fill="white"/>
+                                <rect x="20" y="245" width="260" height="1" fill="#eee"/>
+                                <text x="35" y="270" font-family="Segoe UI" font-size="13" fill="#4a4a4a">Positief geluid</text>
+                                <rect x="220" y="257" width="40" height="20" rx="10" fill="#2ecc71"/>
+                                <circle cx="247" cy="267" r="7" fill="white"/>
+                                <rect x="20" y="285" width="260" height="1" fill="#eee"/>
+                                <text x="35" y="310" font-family="Segoe UI" font-size="13" fill="#4a4a4a">Motivatie quotes</text>
+                                <rect x="220" y="297" width="40" height="20" rx="10" fill="#2ecc71"/>
+                                <circle cx="247" cy="307" r="7" fill="white"/>
+                                <rect x="20" y="380" width="260" height="80" rx="15" fill="#fffdf5" stroke="#f9f3d1"/>
+                                <text x="150" y="410" font-family="Segoe UI" font-size="13" text-anchor="middle" fill="#888">Gebruik alleen wat helpt.</text>
+                                <text x="150" y="430" font-family="Segoe UI" font-size="13" text-anchor="middle" fill="#888">Laat de rest uit.</text>
+                                <text x="150" y="450" font-family="Segoe UI" font-size="12" text-anchor="middle" fill="#d4ac0d">Geen verplichte "focus hacks"</text>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <p class="toggle-note">Alles kan aan of uit. Geen verplichte "focus hacks".</p>
+        </div>
+    </section>
+
+    <!-- Story -->
+    <section class="story">
+        <div class="story-content">
+            <h2>Waarom deze app bestaat</h2>
+            
+            <p>Mijn vriendin heeft ADHD. Ochtenden waren altijd stressvol.</p>
+            
+            <p>Ze vond een routine-app die <span class="story-highlight">echt hielp</span>. Het gaf structuur zonder rigiditeit. Precies wat ze nodig had.</p>
+            
+            <p>Tot ze op een ochtend haar taken wilde aanpassen.</p>
+            
+            <div class="story-quote">
+                <p>"Dat zat achter een betaalmuur van €30 per jaar."</p>
+            </div>
+            
+            <p>Voor de mogelijkheid om haar eigen taken te bewerken. Voor iets dat ze elke ochtend nodig had om rustig de deur uit te gaan.</p>
+            
+            <p>Dat voelde niet goed. <span class="story-highlight">Hulp voor ADHD hoort geen luxeproduct te zijn.</span></p>
+            
+            <p>Ik ben Stijn, developer. Dus bouwde ik Op Tijd.</p>
+            
+            <p>Niet als een productiviteitsapp. Niet om je te optimaliseren. Maar als een hulpmiddel dat doet wat het moet doen, zonder gedoe.</p>
+            
+            <p>Eénmalig €3. Geen abonnement. Geen premium lagen. Alles werkt, voor iedereen.</p>
+            
+            <p class="signature">— Omdat mentale rust geen verdienmodel hoeft te zijn.</p>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="pricing">
+        <div class="container">
+            <h2>Geen abonnement</h2>
+            <p style="margin: 0 auto 2rem; max-width: 600px;">
+                Veel apps zetten basisfunctionaliteit achter een betaalmuur. Op Tijd. niet.
+            </p>
+            
+            <div class="price-card">
+                <div class="price">€3</div>
+                <div class="price-detail">Eénmalig. Voor altijd van jou.</div>
+                <ul class="price-features">
+                    <li>Geen abonnement</li>
+                    <li>Geen premium lagen</li>
+                    <li>Geen upsells</li>
+                    <li>Alle functies inbegrepen</li>
+                </ul>
+            </div>
+
+            <p style="margin-top: 2rem;">Op Tijd. is geen productiviteitsapp. Het is een hulpmiddel.</p>
+        </div>
+    </section>
+
+    <!-- Waitlist -->
+    <section class="waitlist" id="waitlist">
+        <div class="container">
+            <h2>Binnenkort beschikbaar</h2>
+            <p>Op Tijd. komt binnenkort naar de App Store en Google Play.</p>
+            
+            <a href="#" class="cta" style="background: var(--success); box-shadow: 0 4px 0 #27ae60;">
+                👉 Zet je op de wachtlijst
+            </a>
+            
+            <p class="waitlist-note">Krijg één mail wanneer de app live staat.<br>Geen spam. Geen marketingtrucs.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>Op Tijd. — Ontworpen om je ochtend rustiger te maken.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'center'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+{
+    "id": "/optijd_app.html",
+    "name": "Op Tijd Routine Planner",
+    "short_name": "Op Tijd",
+    "description": "Plan en volg je dagelijkse routines met een visuele timer. Speciaal ontworpen voor structuur en tijdmanagement.",
+    "start_url": "optijd_app.html",
+    "scope": ".",
+    "display": "standalone",
+    "background_color": "#fffef0",
+    "theme_color": "#f1c40f",
+    "orientation": "portrait",
+    "lang": "nl",
+    "categories": [
+        "productivity",
+        "lifestyle"
+    ],
+    "icons": [
+        {
+            "src": "OpTijd app logo 192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "OpTijd app logo final.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "OpTijd app logo 192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "maskable"
+        },
+        {
+            "src": "OpTijd app logo final.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+        }
+    ],
+    "dir": "ltr",
+    "prefer_related_applications": false,
+    "related_applications": [],
+    "screenshots": [
+        {
+            "src": "screenshot1.png",
+            "sizes": "1080x1920",
+            "type": "image/png",
+            "form_factor": "wide",
+            "label": "Home Screen"
+        },
+        {
+            "src": "screenshot2.png",
+            "sizes": "1080x1920",
+            "type": "image/png",
+            "form_factor": "wide",
+            "label": "Routine View"
+        }
+    ]
+}

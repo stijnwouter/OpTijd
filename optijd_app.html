@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Routine Planner - Plan en volg je dagelijkse routines met een visuele timer">
+    <title>Op Tijd - Routine Planner</title>
+
+    <!-- PWA Meta Tags -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="theme-color" content="#f1c40f">
+    <link rel="apple-touch-icon" href="OpTijd app logo 192.png">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Libraries (lokaal voor offline) -->
+    <script src="confetti.min.js"></script>
+    <script src="chart.min.js"></script>
+</head>
+
+<body>
+
+    <!-- Motivational Quote Toast -->
+    <div id="quoteToast" role="status" aria-live="polite">Lekker bezig!</div>
+
+    <!-- Sticky Check Button -->
+    <button id="stickyCheckBtn" onclick="RoutinePlanner.completeTask()" disabled
+        aria-label="Markeer huidige taak als voltooid" title="Taak voltooien">
+        <svg viewBox="0 0 100 100" width="100%" height="100%">
+            <!-- Defs for gradient -->
+            <defs>
+                <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#f9e076" />
+                    <stop offset="50%" style="stop-color:#f1c40f" />
+                    <stop offset="100%" style="stop-color:#c9a20a" />
+                </linearGradient>
+            </defs>
+            <!-- Open circle (gap widened) -->
+            <path d="M 91 38 A 42 42 0 1 1 63 9" fill="none" stroke="url(#goldGrad)" stroke-width="12"
+                stroke-linecap="round" />
+            <!-- Checkmark: Vertex at center-ish, long arm through gap -->
+            <path d="M 32 40 L 52 60 L 92 15" fill="none" stroke="url(#goldGrad)" stroke-width="12"
+                stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+    </button>
+
+    <!-- Sticky Skip Button -->
+    <button id="stickySkipBtn" onclick="RoutinePlanner.skipTask()" disabled aria-label="Sla huidige taak over"
+        title="Nu even niet">
+        <svg viewBox="0 0 100 100" width="100%" height="100%">
+            <!-- Defs for gray gradient -->
+            <defs>
+                <linearGradient id="grayGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#b0b0b0" />
+                    <stop offset="50%" style="stop-color:#909090" />
+                    <stop offset="100%" style="stop-color:#707070" />
+                </linearGradient>
+            </defs>
+            <!-- Circle -->
+            <circle cx="50" cy="50" r="42" fill="none" stroke="url(#grayGrad)" stroke-width="10" />
+            <!-- Forward arrows (skip symbol) -->
+            <path d="M 30 35 L 45 50 L 30 65" fill="none" stroke="url(#grayGrad)" stroke-width="10"
+                stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M 50 35 L 65 50 L 50 65" fill="none" stroke="url(#grayGrad)" stroke-width="10"
+                stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+    </button>
+
+    <!-- Sidebar Overlay -->
+    <div id="sidebarOverlay" class="sidebar-overlay" onclick="RoutinePlanner.toggleSidebar()" role="presentation"></div>
+
+    <!-- Sidebar Navigation -->
+    <nav id="sidebar" aria-label="Routine navigatie">
+        <h2 style="margin-top:0">Beheer</h2>
+        <div id="routineList" role="list" aria-label="Beschikbare routines"></div>
+        <hr>
+        <button onclick="RoutinePlanner.openStats()"
+            style="width:100%; background:var(--accent); color:#4a4a4a; border:none; padding:15px; border-radius:12px; cursor:pointer; font-weight:bold; margin-bottom:12px;"
+            aria-label="Bekijk statistieken van alle routines">
+            📊 Statistieken (Alle)
+        </button>
+        <button onclick="RoutinePlanner.openRoutineModal(false)"
+            style="width:100%; background:var(--success); color:white; border:none; padding:15px; border-radius:12px; cursor:pointer; font-weight:bold"
+            aria-label="Maak een nieuwe routine aan">
+            + Nieuwe Routine
+        </button>
+    </nav>
+
+    <!-- Header -->
+    <header class="header-wrapper">
+        <div class="header-container">
+            <div id="todayDate" aria-live="polite">Laden...</div>
+            <div class="header-top-row">
+                <button class="icon-btn" id="burgerIcon" onclick="RoutinePlanner.toggleSidebar()" aria-label="Open menu"
+                    aria-expanded="false" aria-controls="sidebar">
+                    ☰
+                </button>
+                <h1 id="routineHeader" class="header-title">Planner</h1>
+                <button class="icon-btn" id="gearIcon" onclick="RoutinePlanner.openSettings()"
+                    aria-label="Open instellingen">
+                    ⚙️
+                </button>
+            </div>
+            <div class="compact-timer-box" role="timer" aria-live="polite">
+                <div id="currentTaskName" style="font-size:1rem; font-weight:bold; color:#888;">Selecteer Routine</div>
+                <div id="timer" aria-label="Resterende tijd">00:00</div>
+                <div class="main-task-progress-container" role="progressbar" aria-valuenow="0" aria-valuemin="0"
+                    aria-valuemax="100">
+                    <div id="mainProgressBar"></div>
+                </div>
+            </div>
+            <!-- Moved Controls to Header for Sticky Behavior -->
+            <div class="controls" style="margin-top:10px;">
+                <button id="startBtn" class="btn-start btn-full" onclick="RoutinePlanner.toggleTimer()"
+                    aria-label="Start of pauzeer de timer">
+                    START
+                </button>
+                <button id="addTimeBtn" style="background:#eee" onclick="RoutinePlanner.changeTime(60)"
+                    aria-label="Voeg 1 minuut toe aan huidige taak">
+                    + 1 Min
+                </button>
+                <button id="subtractTimeBtn" style="background:#eee" onclick="RoutinePlanner.changeTime(-60)"
+                    aria-label="Haal 1 minuut af van huidige taak">
+                    - 1 Min
+                </button>
+                <button id="resetBtn" class="btn-primary btn-full"
+                    style="background:#bdc3c7; font-size:0.9rem; padding:10px" onclick="RoutinePlanner.resetRoutine()"
+                    aria-label="Reset alle taken in deze routine">
+                    Herstart Routine
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="content-container">
+        <div class="task-list" id="taskList" role="list" aria-label="Takenlijst"></div>
+    </main>
+
+    <!-- Statistics Modal -->
+    <div id="statsOverlay" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="statsTitle">
+        <div class="modal-content">
+            <h3 id="statsTitle" style="margin-top:0; margin-bottom:20px; color:var(--accent-dark); font-size:1.4rem;">📊
+                Alle Statistieken</h3>
+            <!-- Stats Tabs -->
+            <div class="stats-tabs"
+                style="display:flex; gap:8px; margin-bottom:15px; border-bottom:1px solid #eee; padding-bottom:10px; flex-wrap:wrap;">
+                <button class="tab-btn active" onclick="RoutinePlanner.switchStatsTab('overview')"
+                    data-tab="overview">Overzicht</button>
+                <button class="tab-btn" onclick="RoutinePlanner.switchStatsTab('insights')" data-tab="insights">💡
+                    Insights</button>
+                <button class="tab-btn" onclick="RoutinePlanner.switchStatsTab('details')"
+                    data-tab="details">Details</button>
+                <button class="tab-btn" onclick="RoutinePlanner.switchStatsTab('trends')"
+                    data-tab="trends">Trends</button>
+            </div>
+
+            <!-- Stats Content Container -->
+            <div id="statsBody" style="min-height:200px">
+                <!-- Content rendered by JS -->
+            </div>
+            <button class="btn-primary btn-full" style="margin-top:20px; background:#bdc3c7; color:white;"
+                onclick="RoutinePlanner.closeModals()" aria-label="Sluit statistieken">
+                Sluiten
+            </button>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settingsOverlay" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+        <div class="modal-content">
+            <h3 id="settingsTitle"
+                style="margin-top:0; margin-bottom:20px; color:var(--accent-dark); font-size:1.4rem;">⚙️ Instellingen &
+                Taken</h3>
+
+            <!-- Preferences Section -->
+            <div class="preferences-box">
+                <h4 style="margin-top:0; margin-bottom:15px; color:var(--accent-dark); font-size:1.1rem;">⚙️ Voorkeuren
+                </h4>
+                <div class="toggle-container">
+                    <div class="toggle-label">
+                        <span class="toggle-title">Checklistmodus</span>
+                        <span class="toggle-desc">Verberg tijden in de lijst</span>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="prefChecklist"
+                            onchange="RoutinePlanner.updatePref('checklistMode', this.checked)">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="toggle-container">
+                    <div class="toggle-label">
+                        <span class="toggle-title">Automatisch doorgaan</span>
+                        <span class="toggle-desc">Start volgende taak automatisch</span>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="prefAutoStart"
+                            onchange="RoutinePlanner.updatePref('autoStart', this.checked)">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="toggle-container">
+                    <div class="toggle-label">
+                        <span class="toggle-title">Alarm bij einde</span>
+                        <span class="toggle-desc">Geluid als tijd op is</span>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="prefAlarm"
+                            onchange="RoutinePlanner.updatePref('alarmEnabled', this.checked)">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="toggle-container">
+                    <div class="toggle-label">
+                        <span class="toggle-title">Confetti effect</span>
+                        <span class="toggle-desc">Viering bij afvinken</span>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="prefConfetti"
+                            onchange="RoutinePlanner.updatePref('confetti', this.checked)">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="toggle-container">
+                    <div class="toggle-label">
+                        <span class="toggle-title">Positief geluid</span>
+                        <span class="toggle-desc">Geluidseffect bij afvinken</span>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="prefSound"
+                            onchange="RoutinePlanner.updatePref('positiveSound', this.checked)">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="toggle-container">
+                    <div class="toggle-label">
+                        <span class="toggle-title">Motivatie quotes</span>
+                        <span class="toggle-desc">Bemoedigende berichten</span>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="prefQuotes"
+                            onchange="RoutinePlanner.updatePref('quotes', this.checked)">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Tasks List -->
+            <div style="margin-top:25px;">
+                <h4 style="margin-top:0; margin-bottom:15px; color:var(--accent-dark); font-size:1.1rem;">📋 Taken
+                    Beheren</h4>
+                <div id="settingsList"></div>
+            </div>
+            <hr style="border:none; border-top:1px solid #f0f0f0; margin:25px 0;">
+            <div style="text-align: left;">
+                <b style="color:var(--accent-dark); font-size:1.05rem;">➕ Nieuwe Taak Toevoegen</b>
+                <div class="setting-row" style="margin-top:12px;">
+                    <input type="text" id="addName" placeholder="Naam opdracht" aria-label="Naam van nieuwe taak"
+                        style="flex:2;">
+                    <input type="number" id="addMin" placeholder="Min" style="width:80px; flex:0;"
+                        aria-label="Duur in minuten">
+                    <button onclick="RoutinePlanner.addNewTask()"
+                        style="background:linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%); border:none; padding:12px 18px; border-radius:12px; cursor:pointer; color:#4a4a4a; font-weight:bold; box-shadow:0 2px 8px rgba(241,196,15,0.3);"
+                        aria-label="Voeg nieuwe taak toe">
+                        ➕
+                    </button>
+                </div>
+            </div>
+            <hr style="border:none; border-top:1px solid #f0f0f0; margin:25px 0;">
+            <div style="text-align:left;">
+                <b style="color:var(--accent-dark); font-size:1.05rem;">💾 Data Backup</b>
+                <div style="display:flex; gap:10px; margin-top:12px;">
+                    <button onclick="RoutinePlanner.exportData()"
+                        style="flex:1; background:linear-gradient(135deg, #3498db 0%, #2980b9 100%); color:white; border:none; padding:12px; border-radius:12px; cursor:pointer; font-weight:bold;"
+                        aria-label="Exporteer alle data als backup">
+                        📤 Exporteren
+                    </button>
+                    <button onclick="RoutinePlanner.importData()"
+                        style="flex:1; background:linear-gradient(135deg, #95a5a6 0%, #7f8c8d 100%); color:white; border:none; padding:12px; border-radius:12px; cursor:pointer; font-weight:bold;"
+                        aria-label="Importeer data vanuit een backup">
+                        📥 Importeren
+                    </button>
+                </div>
+            </div>
+            <button class="btn-primary"
+                style="background:linear-gradient(135deg, var(--success) 0%, #27ae60 100%); color:white; width:100%; margin-top:20px; font-size:1.1rem;"
+                onclick="RoutinePlanner.closeModals()" aria-label="Sla instellingen op en sluit">
+                ✓ Opslaan
+            </button>
+        </div>
+    </div>
+
+    <!-- Routine Modal -->
+    <div id="routineModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="routineModalTitle">
+        <div class="modal-content">
+            <h3 id="routineModalTitle">Routine</h3>
+            <input type="text" id="routineNameInput" placeholder="Naam" aria-label="Routine naam">
+            <div id="templateContainer" style="text-align:left; margin:15px 0;">
+                <b>Kopieer taken van:</b>
+                <select id="routineTemplateSelect"
+                    style="width:100%; margin-top:5px; padding:10px; border-radius:10px; border:1px solid #ddd;"
+                    aria-label="Selecteer template routine"></select>
+            </div>
+            <div style="text-align:left;"><b>Kleur:</b></div>
+            <div id="colorGrid" class="color-grid" role="radiogroup" aria-label="Selecteer routine kleur"></div>
+            <button class="btn-primary" style="background:var(--success); color:white; width:100%;"
+                onclick="RoutinePlanner.saveRoutineAction()" aria-label="Sla routine op">
+                Opslaan
+            </button>
+            <button id="deleteRoutineBtn" class="btn-primary btn-full"
+                style="margin-top:10px; background:var(--danger);" onclick="RoutinePlanner.deleteActiveRoutine()"
+                aria-label="Verwijder deze routine">
+                Verwijderen
+            </button>
+            <button class="btn-adjust btn-full" style="margin-top:10px; border:none; background:#eee; color:#333"
+                onclick="RoutinePlanner.closeModals()" aria-label="Annuleer en sluit">
+                Annuleren
+            </button>
+        </div>
+    </div>
+
+    <!-- Sticky Status Bar -->
+    <footer class="sticky-status-bar" aria-label="Voortgang overzicht">
+        <div class="full-bar-bg" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"
+            aria-label="Totale voortgang">
+            <div id="fullProgressBar"></div>
+            <div class="perc-label" id="percLabel">0%</div>
+        </div>
+        <div class="status-info-labels">
+            <span>Nog nodig: <b id="totalTimeLabel">00:00</b></span>
+            <span>Klaar om: <b id="endTimeLabel">--:--</b></span>
+        </div>
+    </footer>
+
+    <!-- Success Modal (Celebration) -->
+    <div id="successModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="successTitle">
+        <div class="modal-content success-content">
+            <h2 id="successTitle" style="font-size:2.5rem; color:var(--accent-dark); margin-bottom:10px;">Gefeliciteerd!
+                🎉</h2>
+            <p id="successQuote" style="font-size:1.2rem; color:#555; margin-bottom:30px; font-style:italic;">
+                "Goed gedaan!"
+            </p>
+            <div style="font-size:4rem; margin-bottom:20px;">🏆</div>
+            <p id="successStats" style="color:#888; font-size:0.9rem; margin-bottom:30px;"></p>
+            <button class="btn-primary btn-full" style="background:var(--success); color:white; font-size:1.2rem;"
+                onclick="RoutinePlanner.closeSuccessModal()" aria-label="Sluit en terug naar overzicht">
+                Klaar!
+            </button>
+        </div>
+    </div>
+
+    <!-- Audio Elements (Offline) -->
+    <audio id="checkSound" src="check.mp3" preload="auto"></audio>
+    <audio id="happyAlarm" src="alarm.mp3" preload="auto"></audio>
+
+    <!-- Service Worker Registration -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js')
+                    .then(reg => console.log('Service Worker geregistreerd', reg))
+                    .catch(err => console.log('Service Worker registratie mislukt', err));
+            });
+        }
+    </script>
+
+    <!-- Application Script -->
+    <script src="app.js"></script>
+
+</body>
+
+</html>
